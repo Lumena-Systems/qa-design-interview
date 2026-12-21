@@ -1,8 +1,15 @@
+import { demoEvaluation } from './rule-evaluation';
 import snapshot from './qa-api-snapshot.json';
 
 type JsonRecord = Record<string, any>;
 
 let checks: JsonRecord[] = structuredClone(snapshot.checks);
+
+function sampleFor(checkId: string) {
+  const rule = checks.find(c => c.id === checkId);
+  if (!rule || Object.hasOwn(snapshot.calibrationDetails, checkId)) return undefined;
+  return demoEvaluation({ id: checkId, label: rule.label, rubricVersion: rule.rubricVersion });
+}
 
 export function staticQaGet(path: string): unknown | undefined {
   if (path === '/api/app/qa/dashboard') return structuredClone(snapshot.dashboard);
@@ -17,14 +24,16 @@ export function staticQaGet(path: string): unknown | undefined {
     /^\/api\/app\/qa\/calibration\/([^/]+)\/runs\/([^/]+)\/labels$/,
   );
   if (runLabels) {
-    const key = `${decodeURIComponent(runLabels[1])}/${decodeURIComponent(runLabels[2])}`;
-    return structuredClone((snapshot.calibrationRunLabels as JsonRecord)[key] ?? { labels: [] });
+    const checkId = decodeURIComponent(runLabels[1]);
+    const runId = decodeURIComponent(runLabels[2]);
+    const key = checkId + '/' + runId;
+    return structuredClone((snapshot.calibrationRunLabels as JsonRecord)[key] ?? { labels: sampleFor(checkId)?.byRun.get(runId) ?? [] });
   }
 
   const calibration = path.match(/^\/api\/app\/qa\/calibration\/([^/]+)$/);
   if (calibration) {
     const checkId = decodeURIComponent(calibration[1]);
-    return structuredClone((snapshot.calibrationDetails as JsonRecord)[checkId]);
+    return structuredClone((snapshot.calibrationDetails as JsonRecord)[checkId] ?? sampleFor(checkId)?.detail);
   }
 
   if (path.includes('/change-log')) {

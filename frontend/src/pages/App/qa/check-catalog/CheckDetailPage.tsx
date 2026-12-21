@@ -11,7 +11,6 @@ import { PageHeader } from '@/components/ehr/PageHeader';
 import { useRegisterBreadcrumb } from '@/hooks/useRegisterBreadcrumb';
 
 import { CalibrationEvaluation } from '../calibration/CalibrationEvaluation';
-import { RuleEvaluation } from './RuleEvaluation';
 import { ActivityLog } from './ActivityLog';
 import { CheckOverrideForm } from './CheckOverrideForm';
 import { rubricByCheckMap } from './check-catalog-format';
@@ -23,7 +22,7 @@ type DetailTab = 'configuration' | 'evaluation';
 /**
  * The fullscreen detail for one check, reached by clicking a check on the
  * Hospice Clinical Audit Agent page. Configuration holds the enforcement override form
- * (full-width) plus the activity log; Evaluation shows saved calibration or a manual rule test.
+ * (full-width) plus the activity log; Evaluation shows the calibration dashboard.
  */
 export default function CheckDetailPage() {
   const { checkId = '' } = useParams();
@@ -42,7 +41,6 @@ export default function CheckDetailPage() {
     [calData, checkId],
   );
 
-  const isJudge = row?.runnerType === 'llm_rubric';
   const [tab, setTab] = useState<DetailTab>('configuration');
   const showEvaluation = tab === 'evaluation';
 
@@ -93,11 +91,7 @@ export default function CheckDetailPage() {
               </div>
 
               {showEvaluation ? (
-                isJudge && rubric ? (
-                  <CalibrationEvaluation key={checkId} checkId={checkId} />
-                ) : (
-                  <RuleEvaluation key={checkId} row={row} />
-                )
+                <CalibrationEvaluation key={checkId} checkId={checkId} />
               ) : (
                 <div className="flex flex-col gap-8">
                   <CheckOverrideForm orgId={DEMO_ORG_ID} row={row} rubric={rubric} />

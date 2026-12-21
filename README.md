@@ -55,7 +55,7 @@ Start on the QA Dashboard. The records are fictional and some actions are simula
 
 Under **Configuration**, *Off* disables a check, *Advisory* flags a potential issue, and *Hold claim* pauses billing until the issue is addressed or an authorized exception is documented.
 
-Under **Evaluation**, try “CTI signed + physician narrative (admission)” for a manual test. Then open “F2F content + clinical findings attestation sufficiency” for an AI-assisted check of a face-to-face encounter. Its saved results compare the AI’s decisions with human reviewers’ answers. A **false pass** means the AI cleared something a reviewer said should fail. A **false flag** means the AI raised an issue the reviewer considered acceptable.
+Under **Evaluation**, compare the check’s decisions with reviewer-approved answers (golden labels). Try “CTI signed + physician narrative (admission)” and inspect a disagreement in the matrix. Rule-based checks use simulated examples. The 12 AI checks, including “F2F content + clinical findings attestation sufficiency,” use saved demo runs. A **false pass** means the AI cleared something a reviewer said should fail. A **false flag** means the AI raised an issue the reviewer considered acceptable.
 
 ## Code guide
 
