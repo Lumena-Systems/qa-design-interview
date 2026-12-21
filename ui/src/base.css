@@ -1,0 +1,156 @@
+/**
+ * Lumena Base Styles
+ * 
+ * This file contains base layer styles and component styles that require
+ * Tailwind to be loaded first (they use @apply directives).
+ * 
+ * Usage: Import this file AFTER @import 'tailwindcss' in your project's CSS:
+ * 
+ *   @import '@lumena/ui/theme.css';
+ *   @import 'tailwindcss';
+ *   @import '@lumena/ui/base.css';
+ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    @apply bg-border;
+    border-radius: 9999px;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      'Roboto',
+      'Helvetica Neue',
+      Arial,
+      sans-serif,
+      'Apple Color Emoji',
+      'Segoe UI Emoji',
+      'Segoe UI Symbol';
+  }
+
+  /* Native checkboxes — match Lumena accent (purple) instead of browser default blue. */
+  input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    flex-shrink: 0;
+    border: 1px solid var(--input);
+    border-radius: 2px;
+    background-color: var(--card);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 0.75rem 0.75rem;
+    cursor: pointer;
+    vertical-align: middle;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  input[type='checkbox']:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  input[type='checkbox']:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
+  }
+
+  input[type='checkbox']:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3.5,8.5 6.5,11.5 12.5,5'/></svg>");
+  }
+
+  input[type='checkbox']:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.accordion-content {
+  overflow: hidden;
+}
+
+.accordion-content[data-state='open'] {
+  animation: slideDown 300ms cubic-bezier(0.16, 1.44, 0.32, 1);
+}
+
+.accordion-content[data-state='closed'] {
+  animation: slideUp 400ms cubic-bezier(0.68, -0.44, 0.265, 1.24);
+}
+
+@keyframes slideDown {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.collapsible-content {
+  overflow: hidden;
+}
+
+.collapsible-content[data-state='open'] {
+  animation: slideDownCollapsible 300ms cubic-bezier(0.16, 1.44, 0.32, 1);
+}
+
+.collapsible-content[data-state='closed'] {
+  animation: slideUpCollapsible 400ms cubic-bezier(0.68, -0.44, 0.265, 1.24);
+}
+
+@keyframes slideDownCollapsible {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes slideUpCollapsible {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* cmdk list scroll fix */
+[cmdk-list],
+[data-cmdk-list] {
+  max-height: var(--cmdk-list-height, 300px);
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}

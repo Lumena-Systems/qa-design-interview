@@ -1,0 +1,535 @@
+/**
+ * Lumena Shared Theme
+ * 
+ * This file contains the complete Tailwind v4 theme configuration
+ * that can be shared across multiple projects.
+ * 
+ * Usage: Import this file BEFORE @import 'tailwindcss' in your project's CSS:
+ * 
+ *   @import '@lumena/ui/theme.css';
+ *   @import 'tailwindcss';
+ */
+
+
+:root {
+  --radius: 0.25rem;
+
+  /* Brand palettes are defined in separate files imported above. */
+
+  /* Gray Scale */
+  --gray-0: #ffffff;
+  --gray-5: #fafbfc;
+  --gray-10: #f9fafc;
+  --gray-15: #f9f9fb;
+  --gray-25: #f8f9fb;
+  --gray-50: #f7f8fa;
+  --gray-75: #eceef1;
+  --gray-100: #dedfe1;
+  --gray-200: #c4c5c8;
+  --gray-300: #abacaf;
+  --gray-400: #929396;
+  --gray-500: #78797d;
+  --gray-600: #5f6064;
+  --gray-700: #46474b;
+  --gray-800: #2c2d32;
+  --gray-850: #23242a;
+  --gray-900: #131419;
+
+  /* Purple Scale */
+  --purple-5: #efeff9;
+  --purple-10: #dedff3;
+  --purple-15: #ced0ed;
+  --purple-25: #bec0e7;
+  --purple-50: #aeb0e2;
+  --purple-100: #9da0dc;
+  --purple-200: #8d90d6;
+  --purple-300: #7d81d0;
+  --purple-400: #6c71ca;
+  --purple-500: #5c61c4;
+  --purple-600: #5357b0;
+  --purple-700: #4a4e9d;
+  --purple-800: #404489;
+  --purple-900: #373a76;
+  --purple-1000: #2e3263;
+
+  /* Red Scale (for destructive actions) */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+
+  /* Named Colors */
+  --midnight-blue: var(--gray-900);
+  --soft-indigo: var(--purple-500);
+  --pale-cloud: var(--gray-50);
+  --accent-color: var(--purple-500);
+
+  /* Light Mode (Default) Theme Colors */
+  /* Card is the elevated surface (gray-0 / white); page background sits a
+   * shade behind it so cards visually separate — mirrors the dark-mode pairing
+   * of --dark-background (gray-850) and --dark-card (gray-800). */
+  --background: var(--gray-5);
+  --foreground: var(--gray-900);
+  --card: var(--gray-0);
+  --card-foreground: var(--gray-900);
+  --popover: var(--gray-0);
+  --popover-foreground: var(--gray-900);
+  --primary: var(--gray-900);
+  --primary-foreground: var(--gray-0);
+  --secondary: var(--gray-10);
+  --secondary-foreground: var(--gray-500);
+  --muted: var(--gray-75);
+  --muted-foreground: var(--gray-600);
+  --accent: var(--purple-500);
+  --accent-foreground: var(--gray-0);
+  --accent-muted: var(--purple-5);
+  --accent-muted-foreground: var(--gray-900);
+  --destructive: var(--red-600);
+  --destructive-foreground: var(--gray-0);
+  --destructive-muted: var(--red-100);
+  --destructive-muted-foreground: var(--red-900);
+  /* Lines are de-emphasized by design — borders read as a whisper (gray-75);
+   * form controls keep the stronger gray-100 via --input so fields stay findable. */
+  --border: var(--gray-75);
+  --input: var(--gray-100);
+  --ring: var(--gray-100);
+  --success: var(--purple-600);
+  --success-foreground: var(--gray-0);
+  --success-muted: var(--purple-10);
+  --success-muted-foreground: var(--purple-800);
+  --warning: var(--purple-700);
+  --warning-foreground: var(--gray-0);
+  --warning-muted: var(--purple-5);
+  --warning-muted-foreground: var(--purple-900);
+  --info: var(--purple-500);
+  --info-foreground: var(--gray-0);
+  --info-muted: var(--purple-5);
+  --info-muted-foreground: var(--purple-800);
+  --chart-1: #0ea5e9; /* cyan-500 */
+  --chart-2: #10b981; /* emerald-500 */
+  --chart-3: #f59e0b; /* amber-500 */
+  --chart-4: #ef4444; /* red-500 */
+  --chart-5: #8b5cf6; /* violet-500 */
+  --chart-6: #ec4899; /* pink-500 */
+  --chart-7: #f97316; /* orange-500 */
+  --chart-8: #14b8a6; /* teal-500 */
+  --chart-9: #6366f1; /* indigo-500 */
+  --chart-10: #84cc16; /* lime-500 */
+  /* Sidebar doubles as the app canvas: chrome lives directly on this light
+   * gray while page content floats in a shadowed white card on top. */
+  --sidebar: var(--gray-50);
+  --sidebar-foreground: var(--gray-900);
+  --sidebar-primary: var(--gray-800);
+  --sidebar-primary-foreground: var(--gray-0);
+  --sidebar-accent: var(--gray-75);
+  --sidebar-accent-foreground: var(--gray-900);
+  --sidebar-accent-active-foreground: var(--purple-900);
+  --sidebar-border: var(--gray-100);
+  --sidebar-ring: var(--purple-25);
+  --sidebar-shadow: var(--elevation-md);
+
+  /* Dark Mode Color Definitions
+   *
+   * --dark-border and --dark-muted must never equal --dark-card. Light mode
+   * achieves line/hover separation via gray-75 on white; dark needs gray-700
+   * on gray-800 so borders, dividers, and hover:bg-muted/40 stay visible. */
+  --dark-background: var(--gray-850);
+  --dark-foreground: var(--gray-50);
+  --dark-card: var(--gray-800);
+  --dark-card-foreground: var(--gray-50);
+  --dark-popover: var(--gray-800);
+  --dark-popover-foreground: var(--gray-50);
+  --dark-primary: var(--gray-100);
+  --dark-primary-foreground: var(--gray-800);
+  --dark-secondary: var(--gray-800);
+  --dark-secondary-foreground: var(--gray-50);
+  --dark-muted: var(--gray-700);
+  --dark-muted-foreground: var(--gray-400);
+  --dark-accent: var(--purple-400);
+  --dark-accent-foreground: var(--gray-50);
+  --dark-accent-muted: var(--purple-1000);
+  --dark-accent-muted-foreground: var(--gray-50);
+  --dark-destructive: var(--red-500);
+  --dark-destructive-foreground: var(--gray-50);
+  --dark-destructive-muted: var(--red-900);
+  --dark-destructive-muted-foreground: var(--red-200);
+  --dark-border: var(--gray-700);
+  --dark-input: var(--gray-700);
+  --dark-ring: var(--gray-600);
+  --dark-success: var(--purple-400);
+  --dark-success-foreground: var(--gray-50);
+  --dark-success-muted: var(--purple-1000);
+  --dark-success-muted-foreground: var(--purple-100);
+  --dark-warning: var(--purple-500);
+  --dark-warning-foreground: var(--gray-50);
+  --dark-warning-muted: var(--purple-1000);
+  --dark-warning-muted-foreground: var(--purple-100);
+  --dark-info: var(--purple-400);
+  --dark-info-foreground: var(--gray-50);
+  --dark-info-muted: var(--purple-1000);
+  --dark-info-muted-foreground: var(--purple-100);
+  --dark-chart-1: #38bdf8; /* cyan-400 */
+  --dark-chart-2: #34d399; /* emerald-400 */
+  --dark-chart-3: #fbbf24; /* amber-400 */
+  --dark-chart-4: #f87171; /* red-400 */
+  --dark-chart-5: #a78bfa; /* violet-400 */
+  --dark-chart-6: #f472b6; /* pink-400 */
+  --dark-chart-7: #fb923c; /* orange-400 */
+  --dark-chart-8: #2dd4bf; /* teal-400 */
+  --dark-chart-9: #818cf8; /* indigo-400 */
+  --dark-chart-10: #a3e635; /* lime-400 */
+  --dark-sidebar: var(--gray-900);
+  --dark-sidebar-foreground: var(--purple-10);
+  --dark-sidebar-primary: var(--purple-500);
+  --dark-sidebar-primary-foreground: var(--gray-100);
+  --dark-sidebar-accent: var(--gray-850);
+  --dark-sidebar-accent-foreground: var(--gray-100);
+  --dark-sidebar-accent-active-foreground: var(--purple-10);
+  --dark-sidebar-border: var(--gray-700);
+  --dark-sidebar-ring: var(--purple-900);
+
+  /* Elevation shadows — consumed by Tailwind `shadow-*` utilities via @theme
+   * inline (`--shadow-sm: var(--elevation-sm)`). Kept separate from the
+   * utility token names so dark-mode overrides don't fight Tailwind's theme. */
+  --elevation-xs: 0 1px 1px 0 rgb(19 20 25 / 0.03);
+  --elevation-sm: 0 1px 2px 0 rgb(19 20 25 / 0.05);
+  --elevation-md:
+    0 2px 8px -1px rgb(19 20 25 / 0.06), 0 4px 12px -2px rgb(19 20 25 / 0.08);
+  --elevation-lg:
+    0 4px 16px -2px rgb(19 20 25 / 0.08), 0 8px 24px -4px rgb(19 20 25 / 0.12);
+  --dark-elevation-xs: 0 1px 1px 0 rgb(0 0 0 / 0.2);
+  --dark-elevation-sm: 0 1px 2px 0 rgb(0 0 0 / 0.26);
+  --dark-elevation-md:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 2px 8px -1px rgb(0 0 0 / 0.36), 0 4px 12px -2px rgb(0 0 0 / 0.48);
+  --dark-elevation-lg:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 4px 16px -2px rgb(0 0 0 / 0.48), 0 8px 24px -4px rgb(0 0 0 / 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: var(--dark-background);
+    --foreground: var(--dark-foreground);
+    --card: var(--dark-card);
+    --card-foreground: var(--dark-card-foreground);
+    --popover: var(--dark-popover);
+    --popover-foreground: var(--dark-popover-foreground);
+    --primary: var(--dark-primary);
+    --primary-foreground: var(--dark-primary-foreground);
+    --secondary: var(--dark-secondary);
+    --secondary-foreground: var(--dark-secondary-foreground);
+    --muted: var(--dark-muted);
+    --muted-foreground: var(--dark-muted-foreground);
+    --accent: var(--dark-accent);
+    --accent-foreground: var(--dark-accent-foreground);
+    --accent-muted: var(--dark-accent-muted);
+    --accent-muted-foreground: var(--dark-accent-muted-foreground);
+    --destructive: var(--dark-destructive);
+    --destructive-foreground: var(--dark-destructive-foreground);
+    --destructive-muted: var(--dark-destructive-muted);
+    --destructive-muted-foreground: var(--dark-destructive-muted-foreground);
+    --border: var(--dark-border);
+    --input: var(--dark-input);
+    --ring: var(--dark-ring);
+    --success: var(--dark-success);
+    --success-foreground: var(--dark-success-foreground);
+    --success-muted: var(--dark-success-muted);
+    --success-muted-foreground: var(--dark-success-muted-foreground);
+    --warning: var(--dark-warning);
+    --warning-foreground: var(--dark-warning-foreground);
+    --warning-muted: var(--dark-warning-muted);
+    --warning-muted-foreground: var(--dark-warning-muted-foreground);
+    --info: var(--dark-info);
+    --info-foreground: var(--dark-info-foreground);
+    --info-muted: var(--dark-info-muted);
+    --info-muted-foreground: var(--dark-info-muted-foreground);
+    --chart-1: var(--dark-chart-1);
+    --chart-2: var(--dark-chart-2);
+    --chart-3: var(--dark-chart-3);
+    --chart-4: var(--dark-chart-4);
+    --chart-5: var(--dark-chart-5);
+    --chart-6: var(--dark-chart-6);
+    --chart-7: var(--dark-chart-7);
+    --chart-8: var(--dark-chart-8);
+    --chart-9: var(--dark-chart-9);
+    --chart-10: var(--dark-chart-10);
+    --sidebar: var(--dark-sidebar);
+    --sidebar-foreground: var(--dark-sidebar-foreground);
+    --sidebar-primary: var(--dark-sidebar-primary);
+    --sidebar-primary-foreground: var(--dark-sidebar-primary-foreground);
+    --sidebar-accent: var(--dark-sidebar-accent);
+    --sidebar-accent-foreground: var(--dark-sidebar-accent-foreground);
+    --sidebar-accent-active-foreground: var(
+      --dark-sidebar-accent-active-foreground
+    );
+    --sidebar-border: var(--dark-sidebar-border);
+    --sidebar-ring: var(--dark-sidebar-ring);
+    --sidebar-shadow: var(--dark-elevation-sm);
+    --elevation-xs: var(--dark-elevation-xs);
+    --elevation-sm: var(--dark-elevation-sm);
+    --elevation-md: var(--dark-elevation-md);
+    --elevation-lg: var(--dark-elevation-lg);
+  }
+}
+
+/* Explicit light mode — wins over prefers-color-scheme: dark when toggled. */
+:root.light {
+  --background: var(--gray-5);
+  --foreground: var(--gray-900);
+  --card: var(--gray-0);
+  --card-foreground: var(--gray-900);
+  --popover: var(--gray-0);
+  --popover-foreground: var(--gray-900);
+  --primary: var(--gray-900);
+  --primary-foreground: var(--gray-0);
+  --secondary: var(--gray-10);
+  --secondary-foreground: var(--gray-500);
+  --muted: var(--gray-75);
+  --muted-foreground: var(--gray-600);
+  --accent: var(--purple-500);
+  --accent-foreground: var(--gray-0);
+  --accent-muted: var(--purple-5);
+  --accent-muted-foreground: var(--gray-900);
+  --destructive: var(--red-600);
+  --destructive-foreground: var(--gray-0);
+  --destructive-muted: var(--red-100);
+  --destructive-muted-foreground: var(--red-900);
+  --border: var(--gray-75);
+  --input: var(--gray-100);
+  --ring: var(--gray-100);
+  --success: var(--purple-600);
+  --success-foreground: var(--gray-0);
+  --success-muted: var(--purple-10);
+  --success-muted-foreground: var(--purple-800);
+  --warning: var(--purple-700);
+  --warning-foreground: var(--gray-0);
+  --warning-muted: var(--purple-5);
+  --warning-muted-foreground: var(--purple-900);
+  --info: var(--purple-500);
+  --info-foreground: var(--gray-0);
+  --info-muted: var(--purple-5);
+  --info-muted-foreground: var(--purple-800);
+  --chart-1: #0ea5e9;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #8b5cf6;
+  --chart-6: #ec4899;
+  --chart-7: #f97316;
+  --chart-8: #14b8a6;
+  --chart-9: #6366f1;
+  --chart-10: #84cc16;
+  --sidebar: var(--gray-50);
+  --sidebar-foreground: var(--gray-900);
+  --sidebar-primary: var(--gray-800);
+  --sidebar-primary-foreground: var(--gray-0);
+  --sidebar-accent: var(--gray-75);
+  --sidebar-accent-foreground: var(--gray-900);
+  --sidebar-accent-active-foreground: var(--purple-900);
+  --sidebar-border: var(--gray-100);
+  --sidebar-ring: var(--purple-25);
+  --sidebar-shadow: var(--elevation-md);
+  /* Light elevations are the :root defaults — re-declaring them here as
+   * `--elevation-md: var(--elevation-md)` is a cyclic reference that resolves to
+   * nothing and silently kills every shadow, so don't. */
+}
+
+.dark {
+  --background: var(--dark-background);
+  --foreground: var(--dark-foreground);
+  --card: var(--dark-card);
+  --card-foreground: var(--dark-card-foreground);
+  --popover: var(--dark-popover);
+  --popover-foreground: var(--dark-popover-foreground);
+  --primary: var(--dark-primary);
+  --primary-foreground: var(--dark-primary-foreground);
+  --secondary: var(--dark-secondary);
+  --secondary-foreground: var(--dark-secondary-foreground);
+  --muted: var(--dark-muted);
+  --muted-foreground: var(--dark-muted-foreground);
+  --accent: var(--dark-accent);
+  --accent-foreground: var(--dark-accent-foreground);
+  --accent-muted: var(--dark-accent-muted);
+  --accent-muted-foreground: var(--dark-accent-muted-foreground);
+  --destructive: var(--dark-destructive);
+  --destructive-foreground: var(--dark-destructive-foreground);
+  --destructive-muted: var(--dark-destructive-muted);
+  --destructive-muted-foreground: var(--dark-destructive-muted-foreground);
+  --border: var(--dark-border);
+  --input: var(--dark-input);
+  --ring: var(--dark-ring);
+  --success: var(--dark-success);
+  --success-foreground: var(--dark-success-foreground);
+  --success-muted: var(--dark-success-muted);
+  --success-muted-foreground: var(--dark-success-muted-foreground);
+  --warning: var(--dark-warning);
+  --warning-foreground: var(--dark-warning-foreground);
+  --warning-muted: var(--dark-warning-muted);
+  --warning-muted-foreground: var(--dark-warning-muted-foreground);
+  --info: var(--dark-info);
+  --info-foreground: var(--dark-info-foreground);
+  --info-muted: var(--dark-info-muted);
+  --info-muted-foreground: var(--dark-info-muted-foreground);
+  --chart-1: var(--dark-chart-1);
+  --chart-2: var(--dark-chart-2);
+  --chart-3: var(--dark-chart-3);
+  --chart-4: var(--dark-chart-4);
+  --chart-5: var(--dark-chart-5);
+  --chart-6: var(--dark-chart-6);
+  --chart-7: var(--dark-chart-7);
+  --chart-8: var(--dark-chart-8);
+  --chart-9: var(--dark-chart-9);
+  --chart-10: var(--dark-chart-10);
+  --sidebar: var(--dark-sidebar);
+  --sidebar-foreground: var(--dark-sidebar-foreground);
+  --sidebar-primary: var(--dark-sidebar-primary);
+  --sidebar-primary-foreground: var(--dark-sidebar-primary-foreground);
+  --sidebar-accent: var(--dark-sidebar-accent);
+  --sidebar-accent-foreground: var(--dark-sidebar-accent-foreground);
+  --sidebar-accent-active-foreground: var(
+    --dark-sidebar-accent-active-foreground
+  );
+  --sidebar-border: var(--dark-sidebar-border);
+  --sidebar-ring: var(--dark-sidebar-ring);
+  --sidebar-shadow: var(--dark-elevation-md);
+  --elevation-xs: var(--dark-elevation-xs);
+  --elevation-sm: var(--dark-elevation-sm);
+  --elevation-md: var(--dark-elevation-md);
+  --elevation-lg: var(--dark-elevation-lg);
+}
+
+@custom-variant dark (&:where(.dark, .dark *), &:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  /* Gray Scale */
+  --color-gray-0: var(--gray-0);
+  --color-gray-5: var(--gray-5);
+  --color-gray-10: var(--gray-10);
+  --color-gray-15: var(--gray-15);
+  --color-gray-25: var(--gray-25);
+  --color-gray-50: var(--gray-50);
+  --color-gray-75: var(--gray-75);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-850: var(--gray-850);
+  --color-gray-900: var(--gray-900);
+
+  /* Purple Scale */
+  --color-purple-5: var(--purple-5);
+  --color-purple-10: var(--purple-10);
+  --color-purple-15: var(--purple-15);
+  --color-purple-25: var(--purple-25);
+  --color-purple-50: var(--purple-50);
+  --color-purple-100: var(--purple-100);
+  --color-purple-200: var(--purple-200);
+  --color-purple-300: var(--purple-300);
+  --color-purple-400: var(--purple-400);
+  --color-purple-500: var(--purple-500);
+  --color-purple-600: var(--purple-600);
+  --color-purple-700: var(--purple-700);
+  --color-purple-800: var(--purple-800);
+  --color-purple-900: var(--purple-900);
+  --color-purple-1000: var(--purple-1000);
+
+  /* Red Scale */
+  --color-red-50: var(--red-50);
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-red-500: var(--red-500);
+  --color-red-600: var(--red-600);
+  --color-red-700: var(--red-700);
+  --color-red-800: var(--red-800);
+  --color-red-900: var(--red-900);
+
+  /* Semantic colors and other theme variables */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* Floating surfaces (shell content card, section panels) — generous
+     prototype-matched rounding, distinct from the tight control radii above. */
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-muted-foreground: var(--accent-muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-destructive-muted-foreground: var(--destructive-muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-success-muted-foreground: var(--success-muted-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-muted: var(--warning-muted);
+  --color-warning-muted-foreground: var(--warning-muted-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-muted: var(--info-muted);
+  --color-info-muted-foreground: var(--info-muted-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-9: var(--chart-9);
+  --color-chart-10: var(--chart-10);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent-active-foreground: var(
+    --sidebar-accent-active-foreground
+  );
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --drop-shadow-sidebar: var(--sidebar-shadow);
+  --drop-shadow-xs: var(--elevation-xs);
+  --drop-shadow-sm: var(--elevation-sm);
+  --drop-shadow-md: var(--elevation-md);
+  --drop-shadow-lg: var(--elevation-lg);
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+}

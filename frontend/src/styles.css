@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '../../ui/src/theme.css';
+@import '../../ui/src/base.css';
+
+@source '../../ui/src/**/*.{ts,tsx}';
+@source './**/*.{ts,tsx}';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+@keyframes mapPinPulse {
+  0%   { r: 8;  opacity: 0.8; }
+  100% { r: 28; opacity: 0; }
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-feature-settings:
+    'rlig' 1,
+    'calt' 1;
+}
+
