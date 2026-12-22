@@ -45,17 +45,16 @@ Now imagine the document is signed, but the narrative is too vague to explain wh
 
 ## Explore the prototype
 
-Start on the QA Dashboard. The records are fictional and some actions are simulated. Changes are local to your browser session. Reload to reset the demo data.
+Start in the QA center. The records are fictional, and changes are local to your browser session. Reload to reset the demo data.
 
 | Area | What it’s for |
 | --- | --- |
-| **QA Dashboard** | See deadlines, financial exposure, and items that need attention. |
-| **QA Center** | Find documents waiting for review and inspect individual cases. |
-| **Checks** | Browse the rules the agency uses. Open a check to see its configuration and evaluation. |
+| **QA center** | Browse submitted records, route reviews, inspect individual documents and findings, and submit review decisions. |
+| **Settings** | Browse and configure the AI checks the agency uses. Open a check to see its configuration and evaluation. |
 
-Under **Configuration**, *Off* disables a check, *Advisory* flags a potential issue, and *Hold claim* pauses billing until the issue is addressed or an authorized exception is documented.
+Under **Configuration**, each check has a natural-language prompt and an on/off setting. Be prepared to explain how you would implement different checks and what data each would need.
 
-Under **Evaluation**, compare the check’s decisions with reviewer-approved answers (golden labels). Try “CTI signed + physician narrative (admission)” and inspect a disagreement in the matrix. Rule-based checks use simulated examples. The 12 AI checks, including “F2F content + clinical findings attestation sufficiency,” use saved demo runs. A **false pass** means the AI cleared something a reviewer said should fail. A **false flag** means the AI raised an issue the reviewer considered acceptable.
+Under **Evaluation**, review the check’s performance against reviewer-approved answers (golden labels).
 
 ## Code guide
 
@@ -64,11 +63,11 @@ The app uses React, TypeScript, Vite, and Tailwind CSS. Run commands from the re
 | Where | What you’ll find |
 | --- | --- |
 | [App shell](frontend/src/pages/App/index.tsx) | Sidebar, header, and routes |
-| [QA screens](frontend/src/pages/App/qa) | Dashboard, check catalog, evaluation, and review screens |
+| [QA screens](frontend/src/pages/App/qa) | Check catalog, evaluation, and document review screens |
 | [QA Center](frontend/src/pages/App/clinical/qa-center) | Document queue and filters |
 | [UI components](ui/src/components/ui) | Shared controls and styling |
 | [Demo data](frontend/src/mock) | Fictional records and in-memory actions used by [the query adapter](frontend/src/api.ts) |
 
-The prototype simulates workflows. It doesn’t run live AI or submit claims. Some actions are illustrative and the review screen uses sample results. You can make reasonable assumptions about behavior outside your chosen flow.
+The prototype simulates workflows. It doesn’t run live AI or submit claims. The document review workspace uses synthetic clinical examples. You can make reasonable assumptions about behavior outside your chosen flow.
 
 Run `npm test` for unit tests, `npm run typecheck` for TypeScript checks, and `npm run build` to build the frontend.

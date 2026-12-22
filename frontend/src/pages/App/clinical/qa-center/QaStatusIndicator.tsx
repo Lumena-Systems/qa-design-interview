@@ -4,7 +4,8 @@ import { StatusGlyph, type StatusGlyphVariant } from '@/components/ehr/StatusGly
 import type { QaTaskStatus } from '@/types';
 
 export const QA_STATUS_LABEL: Record<QaTaskStatus, string> = {
-  pending: 'Pending',
+  pending: 'Ready for review',
+  resubmitted: 'Resubmitted',
   approved: 'Approved',
   returned: 'Returned',
 };
@@ -15,6 +16,7 @@ export const QA_STATUS_LABEL: Record<QaTaskStatus, string> = {
  */
 const QA_STATUS_GLYPH: Record<QaTaskStatus, { variant: StatusGlyphVariant; color: string }> = {
   pending: { variant: 'half', color: '#f59e0b' },
+  resubmitted: { variant: 'half', color: '#f59e0b' },
   approved: { variant: 'complete', color: '#10b981' },
   returned: { variant: 'returned', color: '#f97316' },
 };

@@ -10,6 +10,7 @@ import {
 
 import { apiErrorData, useAssignQaTask, useStaff } from '@/api';
 import type { QaTaskAssigneeMenuProps } from '@/types/qa-ownership';
+import { DEMO_REVIEWER_IDS } from '@/mock/qa-review-fixtures';
 import { StaffAssignMenuItems } from './StaffAssignMenuItems';
 
 /**
@@ -17,7 +18,7 @@ import { StaffAssignMenuItems } from './StaffAssignMenuItems';
  * current reviewer (or "Assign…"), the menu routes the task to any active
  * staff member or clears the routing.
  */
-export function QaTaskAssigneeMenu({ taskId, assignedTo }: QaTaskAssigneeMenuProps) {
+export function QaTaskAssigneeMenu({ taskId, assignedTo, prominent = false }: QaTaskAssigneeMenuProps) {
   const { data: staff = [] } = useStaff({ active: true });
   const assignTask = useAssignQaTask();
   const current = staff.find((member) => member.id === assignedTo);
@@ -43,19 +44,19 @@ export function QaTaskAssigneeMenu({ taskId, assignedTo }: QaTaskAssigneeMenuPro
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="ghost"
+          variant={prominent ? 'default' : 'ghost'}
           size="sm"
           className={cn(
-            'h-6 px-1.5 text-xs font-normal',
-            !current && 'text-muted-foreground',
+            prominent ? 'h-8 text-xs' : 'h-6 px-1.5 text-xs font-normal',
+            !current && !prominent && 'text-destructive',
           )}
           disabled={assignTask.isPending}
         >
-          {assignTask.isPending ? 'Assigning…' : current?.displayName ?? 'Assign…'}
+          {assignTask.isPending ? 'Assigning…' : prominent ? (current ? `Reviewer: ${current.displayName}` : 'Assign reviewer') : current?.displayName ?? 'Assign…'}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-56">
-        <StaffAssignMenuItems staff={staff} onAssign={handleAssign} />
+        <StaffAssignMenuItems staff={staff.filter((member) => DEMO_REVIEWER_IDS.includes(member.id))} onAssign={handleAssign} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

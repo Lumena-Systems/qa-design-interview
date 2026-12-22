@@ -16,9 +16,7 @@ import {
   fetchCalibrationDetail,
   fetchCalibrationRunLabels,
   runCalibrationEval,
-  promoteRubric,
 } from '@/api';
-import { ConfirmActionDialog } from '@/components/ConfirmActionDialog';
 
 import {
   statusBadge,
@@ -37,8 +35,6 @@ import {
 import { VerdictBadge, CorrectnessGlyph, FalsePassChip } from './calibration-ui';
 import { CalibrationTrendCharts } from './CalibrationTrendCharts';
 import { LabelDrillInSheet, type DrillInScope } from './LabelDrillInSheet';
-
-const DEMO_ORG_ID = 'org-1'; // Client-side React Query cache-key discriminator only; the server derives the acting org from the session (single-tenant today).
 
 const VERDICT_LABELS = ['pass', 'fail', 'indeterminate'] as const;
 
@@ -70,19 +66,15 @@ const CHIP_TONE: Record<Tone, string> = {
 function VerdictBand({
   run,
   drift,
-  graduated,
 }: {
   run: JudgeEvalRunDto;
   drift: string | null;
-  graduated: boolean;
 }) {
   const badge = statusBadge(run.status);
-  const tone: Tone = graduated ? 'positive' : badge.tone;
+  const tone: Tone = badge.tone;
   const s = gateSummary(run);
-  const headline = graduated
-    ? 'Graduated for this agency — soft-gates with a reason, never hard-blocks.'
-    : s.eligible
-      ? `Meets all ${s.total} gates — eligible to promote.`
+  const headline = s.eligible
+      ? `Meets all ${s.total} evaluation thresholds.`
       : `${s.passed} of ${s.total} gates pass${s.blocker ? ` · ${s.blocker.replace(/^Blocked:\s*/, '')}` : '.'}`;
 
   return (
@@ -96,7 +88,7 @@ function VerdictBand({
               {run.driftFlag && (
                 <span className="inline-block size-1.5 rounded-full bg-red-500" aria-label="drift detected" />
               )}
-              {graduated ? 'Graduated' : badge.label}
+              {s.eligible ? 'Meets targets' : 'Below targets'}
             </span>
             <p className="text-sm font-medium text-foreground">{headline}</p>
           </div>
@@ -318,36 +310,11 @@ function MoreMetrics({ run, counts }: { run: JudgeEvalRunDto; counts: Record<str
 }
 
 // --------------------------------------------------------------------------- //
-// Gating card — the gate evidence (one row per threshold) + the promote action.
-// The blocked sentence lives in the verdict band, so this card only renders the
-// CTA when there is an action to take (promote / already graduated).
+// Evaluation threshold evidence.
 // --------------------------------------------------------------------------- //
 
-function GatingCard({
-  run,
-  checkId,
-  rubricVersion,
-  gatePolicy,
-}: {
-  run: JudgeEvalRunDto;
-  checkId: string;
-  rubricVersion: number;
-  gatePolicy: string | undefined;
-}) {
-  const qc = useQueryClient();
-  const [confirmOpen, setConfirmOpen] = useState(false);
+function GatingCard({ run }: { run: JudgeEvalRunDto }) {
   const rows = gateChecklist(run);
-  const eligible = run.status === 'eligible';
-  const alreadyGraduated = gatePolicy === 'override_with_reason';
-
-  const promote = useMutation({
-    mutationFn: () => promoteRubric(checkId, rubricVersion),
-    onSuccess: () => {
-      setConfirmOpen(false);
-      void qc.invalidateQueries({ queryKey: ['qa', 'calibration'] });
-    },
-  });
-
   return (
     <div className="rounded-lg border border-border/60 bg-card p-4">
       <div className="mb-3 flex items-center gap-2">
@@ -373,44 +340,6 @@ function GatingCard({
         ))}
       </ul>
 
-      {(alreadyGraduated || eligible) && (
-        <div className="mt-4 border-t border-border/40 pt-3">
-          {alreadyGraduated ? (
-            <p className="flex items-start gap-1.5 text-xs font-medium text-green-700 dark:text-green-400">
-              <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
-              Graduated for this agency (override_with_reason). This judge can flag a chart with a
-              reason but never hard-blocks it.
-            </p>
-          ) : (
-            <Button size="sm" onClick={() => setConfirmOpen(true)} disabled={promote.isPending}>
-              <ShieldCheck className="size-3.5" />
-              Promote judge to production
-            </Button>
-          )}
-        </div>
-      )}
-
-      <ConfirmActionDialog
-        open={confirmOpen}
-        title="Promote judge to production"
-        description="This grants the judge a soft gate for this agency only."
-        confirmLabel={promote.isPending ? 'Promoting…' : 'Promote (override_with_reason)'}
-        busy={promote.isPending}
-        onConfirm={() => promote.mutate()}
-        onCancel={() => setConfirmOpen(false)}
-      >
-        <div className="rounded-md border border-border/60 bg-muted/40 p-3 text-xs text-muted-foreground">
-          <p className="font-medium text-foreground">
-            This judge can <span className="underline">override_with_reason</span> but never
-            hard-blocks a chart.
-          </p>
-          <p className="mt-1">
-            Observed false-pass count:{' '}
-            <span className="font-semibold text-foreground">{run.falsePassCount}</span> (gate
-            requires 0). Agreement {fmtPct(run.agreementRate)}, κ {run.cohenKappa.toFixed(2)}.
-          </p>
-        </div>
-      </ConfirmActionDialog>
     </div>
   );
 }
@@ -554,16 +483,6 @@ export function CalibrationEvaluation({ checkId }: { checkId: string }) {
     enabled: !!checkId,
   });
 
-  // The effective per-agency gate policy lives on the list payload; read it from
-  // cache to show whether this judge is already graduated for this org.
-  const list = qc.getQueryData<{ rubrics: Array<{ checkId: string; gatePolicy: string }> }>([
-    'qa',
-    'calibration',
-    DEMO_ORG_ID,
-  ]);
-  const gatePolicy = list?.rubrics.find((r) => r.checkId === checkId)?.gatePolicy;
-  const graduated = gatePolicy === 'override_with_reason';
-
   const runEval = useMutation({
     mutationFn: () => runCalibrationEval(checkId),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['qa', 'calibration', checkId] }),
@@ -620,7 +539,7 @@ export function CalibrationEvaluation({ checkId }: { checkId: string }) {
         <p className="text-sm text-muted-foreground">No calibration data for this check.</p>
       ) : (
         <div className="flex flex-col gap-5">
-          {latestRun && <VerdictBand run={latestRun} drift={drift} graduated={graduated} />}
+          {latestRun && <VerdictBand run={latestRun} drift={drift} />}
 
           {/* Overview / Examples sub-tabs */}
           <div className="flex gap-1 border-b border-border/60">
@@ -645,12 +564,7 @@ export function CalibrationEvaluation({ checkId }: { checkId: string }) {
             latestRun ? (
               <div className="flex flex-col gap-6">
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                  <GatingCard
-                    run={latestRun}
-                    checkId={checkId}
-                    rubricVersion={data.rubricVersion}
-                    gatePolicy={gatePolicy}
-                  />
+                  <GatingCard run={latestRun} />
                   <div className="flex flex-col gap-4">
                     <AgreementHero run={latestRun} />
                     <MoreMetrics run={latestRun} counts={data.counts ?? {}} />

@@ -61,6 +61,22 @@ export function useQaCenterTasks(): UseQueryResult<QaCenterTask[], Error> {
   });
 }
 
+export function useSubmitQaReview() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { taskId: string; status: 'approved' | 'returned'; reason?: string; changeRequests: string[]; resolvedFindingIds: string[] }) => post<{ ok: true }>('/api/app/qa-center/review', body),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.qaCenter() }),
+  });
+}
+
+export function useCreateQaAudit() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (referralId: string) => post<QaCenterTask>('/api/app/qa-center/new-audit', { referralId }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.qaCenter() }),
+  });
+}
+
 export function useStaff(
   filters?: StaffFilters,
 ): UseQueryResult<Staff[], Error> {
@@ -237,6 +253,7 @@ export interface CreateCustomCheckBody {
   gatePolicy: string;
   kinds: string[];
   reason: string;
+  enabled?: boolean;
 }
 
 export function useCreateCustomCheck(

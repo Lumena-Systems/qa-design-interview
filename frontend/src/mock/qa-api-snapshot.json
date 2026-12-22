@@ -2,17 +2,48 @@
   "capturedAt": "2026-07-13T03:41:33.355Z",
   "checks": [
     {
+      "id": "cti_present",
+      "ownerOrgId": null,
+      "instrumentItem": null,
+      "layer": "compliance",
+      "label": "Certification of terminal illness (CTI) present",
+      "runnerType": "llm_rubric",
+      "params": {
+        "rubric": "Review the hospice patient’s chart and determine whether a certification of terminal illness (CTI) exists for the current benefit period. Flag the check if there is no CTI document for that period. Provide a brief explanation of the evidence.",
+        "rubricVersion": 1,
+        "scale": "binary"
+      },
+      "appliesWhen": null,
+      "rail": "clinical",
+      "severity": "high",
+      "gatePolicy": "hard_block",
+      "citationId": "cti_complete",
+      "agencyPolicy": false,
+      "kinds": [
+        "admission",
+        "gip",
+        "long_stay"
+      ],
+      "source": "seed",
+      "version": 1,
+      "rubricVersion": 1,
+      "enforcement": "active",
+      "shadow": false,
+      "enabled": true,
+      "isOverridden": false,
+      "isStale": false
+    },
+    {
       "id": "cti_admission",
       "ownerOrgId": null,
       "instrumentItem": "1a",
       "layer": "compliance",
       "label": "CTI signed + physician narrative (admission)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "narrative",
-        "artifactType": "cti",
-        "mustBeSigned": true,
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: CTI signed + physician narrative (admission). Review the cti documentation. Verify that narrative is documented where applicable. Confirm the required signature is present. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -40,12 +71,11 @@
       "instrumentItem": "1b",
       "layer": "compliance",
       "label": "CTI signed + physician narrative (recert)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "narrative",
-        "artifactType": "cti",
-        "mustBeSigned": true,
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: CTI signed + physician narrative (recert). Review the cti documentation. Verify that narrative is documented where applicable. Confirm the required signature is present. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -71,11 +101,11 @@
       "instrumentItem": "1-rights",
       "layer": "compliance",
       "label": "Patient's rights acknowledgment",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "patientRights",
-        "artifactType": "signature-form",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Patient's rights acknowledgment. Review the signature form documentation. Verify that patient rights is documented where applicable. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -99,11 +129,11 @@
       "instrumentItem": "2a",
       "layer": "compliance",
       "label": "Plan of care within 5 days (admission)",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 5,
-        "anchorEvent": "election",
-        "targetEvent": "poc_created"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Plan of care within 5 days (admission). Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -129,11 +159,11 @@
       "instrumentItem": "2b",
       "layer": "compliance",
       "label": "Plan of care within 5 days (recert)",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 5,
-        "anchorEvent": "recert_start",
-        "targetEvent": "poc_created"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Plan of care within 5 days (recert). Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -159,11 +189,11 @@
       "instrumentItem": "2c",
       "layer": "compliance",
       "label": "All disciplines have ordered frequency, problems, and goals",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "all_disciplines_have_ordered_frequency_problems_goals",
-        "sourceArtifact": "plan-of-care",
-        "comparedArtifact": "orders"
+        "rubric": "Review the patient chart and determine whether this requirement is met: All disciplines have ordered frequency, problems, and goals. Compare the plan of care with the orders and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -187,12 +217,11 @@
       "instrumentItem": "3",
       "layer": "compliance",
       "label": "Plan of care updated at least every 15 days / every IDG",
-      "runnerType": "cadence",
+      "runnerType": "llm_rubric",
       "params": {
-        "event": "poc_update",
-        "windowEndDay": 15,
-        "recurrenceDays": 15,
-        "windowStartDay": 0
+        "rubric": "Review the patient chart and determine whether this requirement is met: Plan of care updated at least every 15 days / every IDG. Review the dated records over the applicable period and flag any missed or overdue occurrence. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -218,9 +247,9 @@
       "label": "POC changes appropriately reflect status change",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Do the plan-of-care updates appropriately reflect the documented change in the patient’s status over the audit period?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -244,12 +273,11 @@
       "instrumentItem": "4",
       "layer": "compliance",
       "label": "IDG review at least every 15 days",
-      "runnerType": "cadence",
+      "runnerType": "llm_rubric",
       "params": {
-        "event": "idg_review",
-        "windowEndDay": 15,
-        "recurrenceDays": 15,
-        "windowStartDay": 0
+        "rubric": "Review the patient chart and determine whether this requirement is met: IDG review at least every 15 days. Review the dated records over the applicable period and flag any missed or overdue occurrence. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -273,11 +301,11 @@
       "instrumentItem": "5",
       "layer": "compliance",
       "label": "Face-to-face encounter present (3rd benefit period+)",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 30,
-        "anchorEvent": "recert_start",
-        "targetEvent": "f2f_encounter"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Face-to-face encounter present (3rd benefit period+). Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -311,9 +339,9 @@
       "label": "F2F content + clinical findings attestation sufficiency",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Does the face-to-face encounter note contain sufficient clinical findings and a valid attestation supporting continued eligibility?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -345,11 +373,11 @@
       "instrumentItem": "6a",
       "layer": "compliance",
       "label": "HOPE admission assessment within 5 days",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 5,
-        "anchorEvent": "election",
-        "targetEvent": "hope_admission"
+        "rubric": "Review the patient chart and determine whether this requirement is met: HOPE admission assessment within 5 days. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -375,11 +403,11 @@
       "instrumentItem": "6b",
       "layer": "compliance",
       "label": "HOPE symptom follow-up visit within 2 days",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 2,
-        "anchorEvent": "symptom_trigger",
-        "targetEvent": "sfv"
+        "rubric": "Review the patient chart and determine whether this requirement is met: HOPE symptom follow-up visit within 2 days. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -408,11 +436,11 @@
       "instrumentItem": "6c",
       "layer": "compliance",
       "label": "HOPE HUV1 within days 6–15",
-      "runnerType": "cadence",
+      "runnerType": "llm_rubric",
       "params": {
-        "event": "huv1",
-        "windowEndDay": 15,
-        "windowStartDay": 6
+        "rubric": "Review the patient chart and determine whether this requirement is met: HOPE HUV1 within days 6–15. Review the dated records over the applicable period and flag any missed or overdue occurrence. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -436,11 +464,11 @@
       "instrumentItem": "6d",
       "layer": "compliance",
       "label": "HOPE HUV2 within days 16–30",
-      "runnerType": "cadence",
+      "runnerType": "llm_rubric",
       "params": {
-        "event": "huv2",
-        "windowEndDay": 30,
-        "windowStartDay": 16
+        "rubric": "Review the patient chart and determine whether this requirement is met: HOPE HUV2 within days 16–30. Review the dated records over the applicable period and flag any missed or overdue occurrence. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -464,10 +492,11 @@
       "instrumentItem": "6e",
       "layer": "compliance",
       "label": "HOPE discharge assessment (live or death discharge)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "hope-discharge-assessment",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: HOPE discharge assessment (live or death discharge). Review the hope discharge assessment documentation. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -498,10 +527,11 @@
       "instrumentItem": "6f",
       "layer": "compliance",
       "label": "HOPE assessment submitted/accepted to iQIES",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "hope-submission-receipt",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: HOPE assessment submitted/accepted to iQIES. Review the hope submission receipt documentation. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -527,9 +557,9 @@
       "label": "HOPE discharge reason documented and appropriate",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Is the documented discharge reason (A2115) consistent with and supported by the clinical record?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -560,11 +590,11 @@
       "instrumentItem": "6h",
       "layer": "compliance",
       "label": "HOPE status moved through correct workflow state",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "workflowStatus",
-        "artifactType": "hope-assessment",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: HOPE status moved through correct workflow state. Review the hope assessment documentation. Verify that workflow status is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -588,11 +618,11 @@
       "instrumentItem": "7a",
       "layer": "compliance",
       "label": "Beliefs / values addressed",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "beliefsValues",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Beliefs / values addressed. Review the visit note documentation. Verify that beliefs values is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -616,11 +646,11 @@
       "instrumentItem": "7b",
       "layer": "compliance",
       "label": "Treatment preferences documented",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "treatmentPreferences",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Treatment preferences documented. Review the visit note documentation. Verify that treatment preferences is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -644,11 +674,11 @@
       "instrumentItem": "7c",
       "layer": "compliance",
       "label": "Pain screening performed",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "painScreen",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Pain screening performed. Review the visit note documentation. Verify that pain screen is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -672,11 +702,11 @@
       "instrumentItem": "7d",
       "layer": "compliance",
       "label": "Comprehensive pain assessment (if screen positive)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "painAssessment",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Comprehensive pain assessment (if screen positive). Review the visit note documentation. Verify that pain assessment is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -705,11 +735,11 @@
       "instrumentItem": "7e",
       "layer": "compliance",
       "label": "Dyspnea screening performed",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "dyspneaScreen",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Dyspnea screening performed. Review the visit note documentation. Verify that dyspnea screen is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "quality",
@@ -733,11 +763,11 @@
       "instrumentItem": "7f",
       "layer": "compliance",
       "label": "Dyspnea treatment documented (if screen positive)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "dyspneaTreatment",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Dyspnea treatment documented (if screen positive). Review the visit note documentation. Verify that dyspnea treatment is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -766,11 +796,11 @@
       "instrumentItem": "7g",
       "layer": "compliance",
       "label": "Opioid → bowel regimen",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "if_opioid_then_bowel_regimen",
-        "sourceArtifact": "medication-profile",
-        "comparedArtifact": "medication-profile"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Opioid → bowel regimen. Compare the medication profile with the medication profile and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -799,17 +829,11 @@
       "instrumentItem": "8",
       "layer": "compliance",
       "label": "Direct nursing + SW visits in last 7 days of life",
-      "runnerType": "eol_visit_pattern",
+      "runnerType": "llm_rubric",
       "params": {
-        "minVisits": 1,
-        "windowDays": 7,
-        "requiredRoles": [
-          "RN",
-          "SW"
-        ],
-        "allowedVisitTypes": [
-          "in_person"
-        ]
+        "rubric": "Review the patient chart and determine whether this requirement is met: Direct nursing + SW visits in last 7 days of life. Review visit dates, clinician disciplines and visit types within the applicable end-of-life period. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -838,17 +862,11 @@
       "instrumentItem": "9",
       "layer": "compliance",
       "label": "RN or MSW non-telephonic visits in last 3 days of life",
-      "runnerType": "eol_visit_pattern",
+      "runnerType": "llm_rubric",
       "params": {
-        "minVisits": 2,
-        "windowDays": 3,
-        "requiredRoles": [
-          "RN",
-          "MSW"
-        ],
-        "allowedVisitTypes": [
-          "in_person"
-        ]
+        "rubric": "Review the patient chart and determine whether this requirement is met: RN or MSW non-telephonic visits in last 3 days of life. Review visit dates, clinician disciplines and visit types within the applicable end-of-life period. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -877,10 +895,11 @@
       "instrumentItem": "10a",
       "layer": "compliance",
       "label": "Medication profile is signed",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "medication-profile",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Medication profile is signed. Review the medication profile documentation. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -906,9 +925,9 @@
       "label": "Medication interaction follow-up addressed",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Where a drug interaction is flagged on the medication profile, is there documented clinical follow-up?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -934,9 +953,9 @@
       "label": "Medication side-effect follow-up addressed",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Where a medication side effect is documented, is there documented clinical follow-up or mitigation?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -960,11 +979,11 @@
       "instrumentItem": "10d",
       "layer": "compliance",
       "label": "Medication dosage / route / frequency complete",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "dosageRouteFrequency",
-        "artifactType": "medication-profile",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Medication dosage / route / frequency complete. Review the medication profile documentation. Verify that dosage route frequency is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -988,11 +1007,11 @@
       "instrumentItem": "10e",
       "layer": "compliance",
       "label": "Medications linked to a diagnosis / indication",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "indication",
-        "artifactType": "medication-profile",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Medications linked to a diagnosis / indication. Review the medication profile documentation. Verify that indication is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1016,10 +1035,11 @@
       "instrumentItem": "10f",
       "layer": "compliance",
       "label": "Pharmacy review present on medication profile",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "pharmacy-review",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Pharmacy review present on medication profile. Review the pharmacy review documentation. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1043,11 +1063,11 @@
       "instrumentItem": "11",
       "layer": "compliance",
       "label": "Social work evaluation within 5 days",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 5,
-        "anchorEvent": "election",
-        "targetEvent": "sw_eval"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Social work evaluation within 5 days. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1071,11 +1091,11 @@
       "instrumentItem": "12",
       "layer": "compliance",
       "label": "Spiritual care counselor evaluation within 5 days",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 5,
-        "anchorEvent": "election",
-        "targetEvent": "scc_eval"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Spiritual care counselor evaluation within 5 days. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1099,11 +1119,11 @@
       "instrumentItem": "13",
       "layer": "compliance",
       "label": "Aide assignment present before service",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "assignment_dated_before_first_aide_visit",
-        "sourceArtifact": "aide-assignment",
-        "comparedArtifact": "visits"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Aide assignment present before service. Compare the aide assignment with the visits and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1129,9 +1149,9 @@
       "label": "Aide plan appropriate for the patient condition",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Is the aide care plan appropriate for the documented patient condition and needs?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1155,11 +1175,11 @@
       "instrumentItem": "13b",
       "layer": "compliance",
       "label": "Aide visit frequency matches the plan of care",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "aide_frequency_matches_poc",
-        "sourceArtifact": "aide-assignment",
-        "comparedArtifact": "plan-of-care"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Aide visit frequency matches the plan of care. Compare the aide assignment with the plan of care and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1183,11 +1203,11 @@
       "instrumentItem": "14a",
       "layer": "compliance",
       "label": "Volunteer services offered / benefits documented",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "benefitsOffered",
-        "artifactType": "volunteer-record",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Volunteer services offered / benefits documented. Review the volunteer record documentation. Verify that benefits offered is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1201,7 +1221,7 @@
       "rubricVersion": 1,
       "enforcement": "active",
       "shadow": false,
-      "enabled": true,
+      "enabled": false,
       "isOverridden": false,
       "isStale": false
     },
@@ -1211,11 +1231,11 @@
       "instrumentItem": "14b",
       "layer": "compliance",
       "label": "Volunteer assigned before service",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "assignment_dated_before_first_volunteer_visit",
-        "sourceArtifact": "volunteer-assignment",
-        "comparedArtifact": "visits"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Volunteer assigned before service. Compare the volunteer assignment with the visits and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1239,11 +1259,11 @@
       "instrumentItem": "14c",
       "layer": "compliance",
       "label": "Volunteer services reflected in IDG / POC",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "volunteer_reflected_in_idg_and_poc",
-        "sourceArtifact": "volunteer-record",
-        "comparedArtifact": "plan-of-care"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Volunteer services reflected in IDG / POC. Compare the volunteer record with the plan of care and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1267,11 +1287,11 @@
       "instrumentItem": "14d",
       "layer": "compliance",
       "label": "Volunteer visits per ordered frequencies",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "volunteer_visits_match_ordered_frequency",
-        "sourceArtifact": "volunteer-record",
-        "comparedArtifact": "plan-of-care"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Volunteer visits per ordered frequencies. Compare the volunteer record with the plan of care and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1295,10 +1315,11 @@
       "instrumentItem": "15",
       "layer": "compliance",
       "label": "Bereavement assessment present (pre-death)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "bereavement-assessment",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Bereavement assessment present (pre-death). Review the bereavement assessment documentation. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1322,10 +1343,11 @@
       "instrumentItem": "16",
       "layer": "compliance",
       "label": "Bereavement plan of care established at death",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "bereavement-plan-of-care",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Bereavement plan of care established at death. Review the bereavement plan of care documentation. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -1354,11 +1376,11 @@
       "instrumentItem": "16a",
       "layer": "compliance",
       "label": "Bereavement risk score documented",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "riskScore",
-        "artifactType": "bereavement-assessment",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Bereavement risk score documented. Review the bereavement assessment documentation. Verify that risk score is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1382,11 +1404,11 @@
       "instrumentItem": "16b",
       "layer": "compliance",
       "label": "Bereavement plan activities followed per frequency",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "bereavement_activities_match_planned_frequency",
-        "sourceArtifact": "bereavement-plan-of-care",
-        "comparedArtifact": "bereavement-contacts"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Bereavement plan activities followed per frequency. Compare the bereavement plan of care with the bereavement contacts and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -1415,14 +1437,11 @@
       "instrumentItem": "17",
       "layer": "compliance",
       "label": "All clinical notes reviewed / marked QA",
-      "runnerType": "note_status_rollup",
+      "runnerType": "llm_rubric",
       "params": {
-        "periodScope": "audit_period",
-        "statusesConsideredComplete": [
-          "signed",
-          "cosigned",
-          "amended"
-        ]
+        "rubric": "Review the patient chart and determine whether this requirement is met: All clinical notes reviewed / marked QA. Review the status of the relevant clinical notes and flag incomplete documentation. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1448,9 +1467,9 @@
       "label": "Functional decline described + supported",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Does the documentation describe and quantify functional decline (PPS/FAST, ADLs) over the audit period?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1474,11 +1493,11 @@
       "instrumentItem": "19",
       "layer": "decline",
       "label": "Nutritional decline quantified",
-      "runnerType": "quantified_threshold",
+      "runnerType": "llm_rubric",
       "params": {
-        "measure": "oral_intake_pct",
-        "comparator": "delta",
-        "trendWindowDays": 30
+        "rubric": "Review the patient chart and determine whether this requirement is met: Nutritional decline quantified. Use the documented oral intake pct and prior values to assess whether the requirement is satisfied. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1502,11 +1521,11 @@
       "instrumentItem": "20",
       "layer": "decline",
       "label": "New/changed meds tie to a symptom rationale",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "med_change_has_symptom_rationale",
-        "sourceArtifact": "medication-profile",
-        "comparedArtifact": "visit-note"
+        "rubric": "Review the patient chart and determine whether this requirement is met: New/changed meds tie to a symptom rationale. Compare the medication profile with the visit note and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1530,11 +1549,11 @@
       "instrumentItem": "21",
       "layer": "decline",
       "label": "Falls documented when they occur",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "falls",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Falls documented when they occur. Review the visit note documentation. Verify that falls is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -1565,9 +1584,9 @@
       "label": "Dyspnea on exertion / increased dyspnea described",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Does the documentation describe dyspnea on exertion or increasing dyspnea with supporting detail over the audit period?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1593,9 +1612,9 @@
       "label": "Sleep changes described with comparison",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Does the documentation describe sleep changes with a comparison to the prior baseline?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1619,11 +1638,11 @@
       "instrumentItem": "24",
       "layer": "decline",
       "label": "Weight loss / MAC decrease quantified",
-      "runnerType": "quantified_threshold",
+      "runnerType": "llm_rubric",
       "params": {
-        "measure": "weight_kg",
-        "comparator": "delta",
-        "trendWindowDays": 30
+        "rubric": "Review the patient chart and determine whether this requirement is met: Weight loss / MAC decrease quantified. Use the documented weight kg and prior values to assess whether the requirement is satisfied. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1647,11 +1666,11 @@
       "instrumentItem": "25",
       "layer": "decline",
       "label": "Wounds / skin breakdown documented when present",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "woundsSkin",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Wounds / skin breakdown documented when present. Review the visit note documentation. Verify that wounds skin is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -1682,9 +1701,9 @@
       "label": "Worsening symptoms vs diagnosis / comorbidities described",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Does the documentation describe worsening symptoms consistent with the terminal diagnosis and comorbidities?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1708,11 +1727,11 @@
       "instrumentItem": "27",
       "layer": "decline",
       "label": "New infections documented when present",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "infections",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: New infections documented when present. Review the visit note documentation. Verify that infections is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -1743,9 +1762,9 @@
       "label": "Patient shows new/continued decline",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Synthesizing the audit-period evidence, does the chart support new or continued decline consistent with hospice eligibility?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1769,10 +1788,11 @@
       "instrumentItem": "gip-daily",
       "layer": "compliance",
       "label": "GIP daily justification",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "gip-day-note",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: GIP daily justification. Review the gip day note documentation. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -1788,7 +1808,7 @@
       "rubricVersion": 1,
       "enforcement": "active",
       "shadow": false,
-      "enabled": true,
+      "enabled": false,
       "isOverridden": false,
       "isStale": false
     },
@@ -1798,10 +1818,11 @@
       "instrumentItem": "T-1",
       "layer": "compliance",
       "label": "Notice of Election present (per SOC / future date)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "notice-of-election",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Notice of Election present (per SOC / future date). Review the notice of election documentation. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1827,10 +1848,11 @@
       "instrumentItem": "T-1a",
       "layer": "compliance",
       "label": "Election / consent statement signed",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "election-consent",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Election / consent statement signed. Review the election consent documentation. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1856,12 +1878,11 @@
       "instrumentItem": "T-2a",
       "layer": "compliance",
       "label": "Consent signature legible + dated",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "signatureDate",
-        "artifactType": "election-consent",
-        "mustBeSigned": true,
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Consent signature legible + dated. Review the election consent documentation. Verify that signature date is documented where applicable. Confirm the required signature is present. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1887,11 +1908,11 @@
       "instrumentItem": "T-2b",
       "layer": "compliance",
       "label": "Insurance checkoff completed",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "insuranceCheckoff",
-        "artifactType": "election-packet",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Insurance checkoff completed. Review the election packet documentation. Verify that insurance checkoff is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1917,11 +1938,11 @@
       "instrumentItem": "T-2c",
       "layer": "compliance",
       "label": "Copay acknowledgment present",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "copayAcknowledgment",
-        "artifactType": "election-packet",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Copay acknowledgment present. Review the election packet documentation. Verify that copay acknowledgment is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1947,11 +1968,11 @@
       "instrumentItem": "T-2d",
       "layer": "compliance",
       "label": "Covered RX list present",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "coveredRx",
-        "artifactType": "election-packet",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Covered RX list present. Review the election packet documentation. Verify that covered rx is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -1977,11 +1998,11 @@
       "instrumentItem": "T-2e",
       "layer": "compliance",
       "label": "Non-covered RX list present",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "nonCoveredRx",
-        "artifactType": "election-packet",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Non-covered RX list present. Review the election packet documentation. Verify that non covered rx is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2007,11 +2028,11 @@
       "instrumentItem": "T-2f",
       "layer": "compliance",
       "label": "RX coverage addendum present (if covered/non-covered lists need more info)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "rxAddendum",
-        "artifactType": "election-packet",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: RX coverage addendum present (if covered/non-covered lists need more info). Review the election packet documentation. Verify that rx addendum is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2032,7 +2053,7 @@
       "rubricVersion": 1,
       "enforcement": "active",
       "shadow": false,
-      "enabled": true,
+      "enabled": false,
       "isOverridden": false,
       "isStale": false
     },
@@ -2042,11 +2063,11 @@
       "instrumentItem": "T-2h",
       "layer": "compliance",
       "label": "Emergency preparedness information provided",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "emergencyPreparedness",
-        "artifactType": "election-packet",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Emergency preparedness information provided. Review the election packet documentation. Verify that emergency preparedness is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2072,11 +2093,11 @@
       "instrumentItem": "T-2i",
       "layer": "compliance",
       "label": "Advance directives addressed",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "addressed",
-        "artifactType": "advance-directive",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Advance directives addressed. Review the advance directive documentation. Verify that addressed is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2102,11 +2123,11 @@
       "instrumentItem": "T-2j",
       "layer": "compliance",
       "label": "Attending physician selected",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "attendingPhysician",
-        "artifactType": "election-packet",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Attending physician selected. Review the election packet documentation. Verify that attending physician is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2132,10 +2153,11 @@
       "instrumentItem": "T-3",
       "layer": "compliance",
       "label": "DNR signed by patient and physician",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "dnr",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: DNR signed by patient and physician. Review the dnr documentation. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2166,11 +2188,11 @@
       "instrumentItem": "T-3c",
       "layer": "compliance",
       "label": "DNR informed-decision evidence (when not signed)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "dnrEducation",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: DNR informed-decision evidence (when not signed). Review the visit note documentation. Verify that dnr education is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2202,10 +2224,11 @@
       "instrumentItem": "T-4",
       "layer": "compliance",
       "label": "POLST signed by patient and physician",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "artifactType": "polst",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: POLST signed by patient and physician. Review the polst documentation. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2236,11 +2259,11 @@
       "instrumentItem": "T-4c",
       "layer": "compliance",
       "label": "POLST informed-decision evidence (when not signed)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "polstEducation",
-        "artifactType": "visit-note",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: POLST informed-decision evidence (when not signed). Review the visit note documentation. Verify that polst education is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2272,11 +2295,11 @@
       "instrumentItem": "T-5a",
       "layer": "compliance",
       "label": "Paper CTI terminal diagnosis present",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "terminalDiagnosis",
-        "artifactType": "cti",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Paper CTI terminal diagnosis present. Review the cti documentation. Verify that terminal diagnosis is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -2302,11 +2325,11 @@
       "instrumentItem": "T-5b",
       "layer": "compliance",
       "label": "CTI admission ≥4 participants",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "admission_participant_count_gte_4",
-        "sourceArtifact": "cti",
-        "comparedArtifact": "idg-roster"
+        "rubric": "Review the patient chart and determine whether this requirement is met: CTI admission ≥4 participants. Compare the cti with the idg roster and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -2332,11 +2355,11 @@
       "instrumentItem": "T-5c",
       "layer": "compliance",
       "label": "CTI physician selection documented",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "physicianSelection",
-        "artifactType": "cti",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: CTI physician selection documented. Review the cti documentation. Verify that physician selection is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -2362,11 +2385,11 @@
       "instrumentItem": "T-5d",
       "layer": "compliance",
       "label": "CTI verbal order present (1st benefit period only)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "verbalOrder",
-        "artifactType": "cti",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: CTI verbal order present (1st benefit period only). Review the cti documentation. Verify that verbal order is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2398,11 +2421,11 @@
       "instrumentItem": "T-5e",
       "layer": "compliance",
       "label": "CTI attending physician signature (if required)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "attendingSignature",
-        "artifactType": "cti",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: CTI attending physician signature (if required). Review the cti documentation. Verify that attending signature is documented where applicable. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2433,11 +2456,11 @@
       "instrumentItem": "T-6",
       "layer": "compliance",
       "label": "CTI signed by Medical Director (+ attending if designated)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "medicalDirectorSignature",
-        "artifactType": "cti",
-        "mustBeSigned": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: CTI signed by Medical Director (+ attending if designated). Review the cti documentation. Verify that medical director signature is documented where applicable. Confirm the required signature is present. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -2464,11 +2487,11 @@
       "instrumentItem": "T-6b",
       "layer": "compliance",
       "label": "Recert CTI signed within 15 days prior to benefit period",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 15,
-        "anchorEvent": "recert_start",
-        "targetEvent": "cti_signed"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Recert CTI signed within 15 days prior to benefit period. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -2494,11 +2517,11 @@
       "instrumentItem": "T-7a",
       "layer": "compliance",
       "label": "Verbal order within 2 calendar days",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 2,
-        "anchorEvent": "election",
-        "targetEvent": "verbal_order"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Verbal order within 2 calendar days. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2525,11 +2548,11 @@
       "instrumentItem": "T-7b",
       "layer": "compliance",
       "label": "Signed MD CTI before month-end billing",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 30,
-        "anchorEvent": "verbal_order",
-        "targetEvent": "cti_signed"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Signed MD CTI before month-end billing. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2558,9 +2581,9 @@
       "label": "CTI physician narrative content sufficiency",
       "runnerType": "llm_rubric",
       "params": {
-        "scale": "binary",
         "rubric": "Does the physician narrative provide clinical findings that support the terminal prognosis (not a restatement of the diagnosis)?",
-        "rubricVersion": 1
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "clinical",
@@ -2587,12 +2610,11 @@
       "instrumentItem": "T-9",
       "layer": "compliance",
       "label": "IDG sign-in sheets present (signature + date)",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "signatureDate",
-        "artifactType": "idg-signin-sheet",
-        "mustBeSigned": true,
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: IDG sign-in sheets present (signature + date). Review the idg signin sheet documentation. Verify that signature date is documented where applicable. Confirm the required signature is present. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2616,11 +2638,11 @@
       "instrumentItem": "T-13a",
       "layer": "compliance",
       "label": "Scheduled visits assigned but not done",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "assigned_without_completed_visit",
-        "sourceArtifact": "schedule",
-        "comparedArtifact": "visits"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Scheduled visits assigned but not done. Compare the schedule with the visits and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2644,11 +2666,11 @@
       "instrumentItem": "T-13b",
       "layer": "compliance",
       "label": "Visits made but not scheduled",
-      "runnerType": "cross_artifact_consistency",
+      "runnerType": "llm_rubric",
       "params": {
-        "rule": "completed_visit_without_assignment",
-        "sourceArtifact": "visits",
-        "comparedArtifact": "schedule"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Visits made but not scheduled. Compare the visits with the schedule and identify discrepancies. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": null,
       "rail": "technical",
@@ -2672,11 +2694,11 @@
       "instrumentItem": "T-14a",
       "layer": "compliance",
       "label": "Discharge assessment assigned",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "assignedTo",
-        "artifactType": "discharge-assessment",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Discharge assessment assigned. Review the discharge assessment documentation. Verify that assigned to is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2707,11 +2729,11 @@
       "instrumentItem": "T-14b",
       "layer": "compliance",
       "label": "Discharge documentation received within 48h",
-      "runnerType": "timeliness_window",
+      "runnerType": "llm_rubric",
       "params": {
-        "windowDays": 2,
-        "anchorEvent": "discharge",
-        "targetEvent": "discharge_doc"
+        "rubric": "Review the patient chart and determine whether this requirement is met: Discharge documentation received within 48h. Compare the documented event dates against the required interval and flag a missing or late event. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {
@@ -2742,11 +2764,11 @@
       "instrumentItem": "T-14c",
       "layer": "compliance",
       "label": "Chart moved to pre-discharge state",
-      "runnerType": "presence",
+      "runnerType": "llm_rubric",
       "params": {
-        "field": "preDischarge",
-        "artifactType": "chart-status",
-        "mustBeNonEmpty": true
+        "rubric": "Review the patient chart and determine whether this requirement is met: Chart moved to pre-discharge state. Review the chart status documentation. Verify that pre discharge is documented where applicable. Confirm the relevant information is present and complete. Return pass or fail with a brief explanation grounded in the chart. If the available evidence is insufficient, return indeterminate.",
+        "rubricVersion": 1,
+        "scale": "binary"
       },
       "appliesWhen": [
         {

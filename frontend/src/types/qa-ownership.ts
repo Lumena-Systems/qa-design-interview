@@ -21,6 +21,7 @@ export interface AssignQaTaskInput {
 
 export interface QaTaskAssigneeMenuProps {
   taskId: string;
+  prominent?: boolean;
   /** Staff.id of the current reviewer, if routed. */
   assignedTo?: string;
 }

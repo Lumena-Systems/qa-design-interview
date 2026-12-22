@@ -33,10 +33,11 @@ export const QA_DOCUMENT_TYPE_LABEL: Record<QaDocumentType, string> = {
 /**
  * Where a document sits in the QA loop:
  *   pending  — awaiting reviewer action
+ *   resubmitted — clinician revised the document and it is ready for another review
  *   approved — reviewer approved; document has moved to its next lifecycle leg
  *   returned — sent back to the clinician with a reason; resubmit re-enters QA
  */
-export const QA_TASK_STATUS_VALUES = ['pending', 'approved', 'returned'] as const;
+export const QA_TASK_STATUS_VALUES = ['pending', 'resubmitted', 'approved', 'returned'] as const;
 
 export type QaTaskStatus = (typeof QA_TASK_STATUS_VALUES)[number];
 

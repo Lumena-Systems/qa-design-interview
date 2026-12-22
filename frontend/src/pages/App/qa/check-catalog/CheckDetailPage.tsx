@@ -1,19 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 import { ListChecks } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
 
 import { cn } from '@lumena/ui';
 
-import { fetchCalibration, useCheckCatalog } from '@/api';
+import { useCheckCatalog } from '@/api';
 import { PageHeader } from '@/components/ehr/PageHeader';
 import { useRegisterBreadcrumb } from '@/hooks/useRegisterBreadcrumb';
 
 import { CalibrationEvaluation } from '../calibration/CalibrationEvaluation';
-import { ActivityLog } from './ActivityLog';
 import { CheckOverrideForm } from './CheckOverrideForm';
-import { rubricByCheckMap } from './check-catalog-format';
 
 const DEMO_ORG_ID = 'org-1'; // Client-side React Query cache-key discriminator only; the server derives the acting org from the session (single-tenant today).
 
@@ -21,25 +18,13 @@ type DetailTab = 'configuration' | 'evaluation';
 
 /**
  * The fullscreen detail for one check, reached by clicking a check on the
- * Hospice Clinical Audit Agent page. Configuration holds the enforcement override form
- * (full-width) plus the activity log; Evaluation shows the calibration dashboard.
+ * Hospice Clinical Audit Agent page. Configuration holds the prompt and check status; Evaluation shows the calibration dashboard.
  */
 export default function CheckDetailPage() {
   const { checkId = '' } = useParams();
   const { data: rows, isLoading } = useCheckCatalog(DEMO_ORG_ID);
   const row = rows?.find((r) => r.id === checkId) ?? null;
   useRegisterBreadcrumb(row?.label ?? 'Check');
-
-  // The calibration list feeds the override form's recommendation/promote and
-  // backs the Evaluation tab; reading it here also warms the shared cache key.
-  const { data: calData } = useQuery({
-    queryKey: ['qa', 'calibration', DEMO_ORG_ID],
-    queryFn: () => fetchCalibration(),
-  });
-  const rubric = useMemo(
-    () => rubricByCheckMap(calData?.rubrics).get(checkId) ?? null,
-    [calData, checkId],
-  );
 
   const [tab, setTab] = useState<DetailTab>('configuration');
   const showEvaluation = tab === 'evaluation';
@@ -94,8 +79,7 @@ export default function CheckDetailPage() {
                 <CalibrationEvaluation key={checkId} checkId={checkId} />
               ) : (
                 <div className="flex flex-col gap-8">
-                  <CheckOverrideForm orgId={DEMO_ORG_ID} row={row} rubric={rubric} />
-                  <ActivityLog checkId={checkId} />
+                  <CheckOverrideForm key={row.id} orgId={DEMO_ORG_ID} row={row} />
                 </div>
               )}
             </div>

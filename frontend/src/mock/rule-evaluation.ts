@@ -2,9 +2,21 @@ import type { JudgeEvalRunDto, JudgeLabelDto, ScoredLabelDetail } from '@shared/
 
 type Rule = { id: string; label: string; rubricVersion?: number };
 
-// Demo cases only. Saved rubric evaluations take precedence over these examples.
+// Simulated LLM cases. Saved evaluations take precedence over these examples.
 function context(rule: Rule, i: number, passes: boolean) {
   const prefix = 'Chart ' + (101 + i) + ' · ';
+  if (rule.id === 'cti_present') {
+    const examples = passes ? [
+      'A CTI document is filed for the current benefit period.',
+      'Certification of terminal illness is present in the current admission packet.',
+      'The current period has a CTI in the certification section of the chart.',
+    ] : [
+      'The chart has a plan of care and admission note, but no CTI.',
+      'The only CTI on file belongs to a previous benefit period.',
+      'The CTI is mentioned in a visit note but the document is absent.',
+    ];
+    return prefix + examples[Math.floor(i / 2) % examples.length];
+  }
   if (rule.id === 'cti_admission' || rule.id === 'cti_recert') {
     const period = rule.id === 'cti_admission' ? 'admission' : 'recertification';
     const examples = passes ? [
@@ -35,7 +47,7 @@ function wilson(k: number, n: number) {
 export function demoEvaluation(rule: Rule) {
   const checkId = rule.id;
   const rubricVersion = rule.rubricVersion ?? 1;
-  const judgeModel = 'Simulated rule';
+  const judgeModel = 'Simulated LLM';
   const labels: JudgeLabelDto[] = Array.from({ length: 48 }, (_, i) => ({
     id: checkId + '-case-' + i, checkId, rubricVersion, judgeModel,
     source: 'golden', goldVerdict: i % 2 ? 'pass' : 'fail', secondGoldVerdict: null,
